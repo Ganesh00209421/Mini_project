@@ -1,11 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Node Types Example</title>
 </head>
 <body>
-    
+    <h1 id="title">Welcome to the Node Types Example</h1>
+    <p>This is a <strong>paragraph</strong> element.</p>
+    <!-- This is a comment node -->
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+    <script>
+      // Accessing element nodes
+const titleElement = document.getElementById("title");
+console.log(titleElement.tagName); // Outputs: H1
+console.log(titleElement.textContent); // Outputs: Welcome to the Node Types Example
+
+// Creating and manipulating text nodes
+const textNode = document.createTextNode("This is a dynamically created text node.");
+titleElement.appendChild(textNode);
+
+// Accessing comment nodes
+const commentNode = document.createComment("This is a dynamically created comment node.");
+titleElement.parentNode.insertBefore(commentNode, titleElement.nextSibling);
+
+// Manipulating attribute nodes
+titleElement.setAttribute("data-custom-attribute", "Custom Attribute Value");
+console.log(titleElement.getAttribute("data-custom-attribute")); // Outputs: Custom Attribute Value
+
+// Accessing document nodes
+console.log(document.nodeName); // Outputs: #document
+console.log(document.documentElement.nodeName); // Outputs: HTML
+
+// Accessing document type nodes
+console.log(document.doctype.nodeName); // Outputs: html
+console.log(document.doctype.publicId); // Outputs: null (depends on the actual doctype)
+
+// Accessing processing instruction nodes
+const processingInstructionNode = document.createProcessingInstruction("xml-stylesheet", 'href="styles.css" type="text/css"');
+document.insertBefore(processingInstructionNode, document.firstChild);
+
+// Additional operations on nodes
+const paragraphElement = document.querySelector("p");
+paragraphElement.innerHTML = "This paragraph element has been modified.";
+
+    </script>
 </body>
 </html>
